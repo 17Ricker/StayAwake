@@ -6,10 +6,10 @@
 A small macOS menu bar app that keeps your Mac awake, even with the lid closed, for as long as you choose.</p>
 
 <p align="center">
-  <a href="https://github.com/ricky7x/StayAwake/releases/latest"><img src="https://img.shields.io/github/v/release/ricky7x/StayAwake?style=flat-square" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/ricky7x/StayAwake?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/17Ricker/StayAwake/releases/latest"><img src="https://img.shields.io/github/v/release/17Ricker/StayAwake?style=flat-square" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/17Ricker/StayAwake?style=flat-square" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-1c1d22?style=flat-square" alt="macOS 14 or later">
-  <a href="https://github.com/ricky7x/StayAwake/actions/workflows/ci.yml"><img src="https://github.com/ricky7x/StayAwake/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/17Ricker/StayAwake/actions/workflows/ci.yml"><img src="https://github.com/17Ricker/StayAwake/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="README.it.md">Italiano</a> · <a href="README.es.md">Español</a></p>
@@ -84,12 +84,14 @@ macOS 14 Sonoma or later, on Apple silicon or Intel.
 
 ## Install
 
-1. Download `StayAwake.zip` and `StayAwake.zip.sha256` from the [latest release](https://github.com/ricky7x/StayAwake/releases/latest).
+### Download
+
+1. Download `StayAwake.zip` and `StayAwake.zip.sha256` from the [latest release](https://github.com/17Ricker/StayAwake/releases/latest).
 2. Check the download (optional, recommended):
 
    ```bash
    shasum -a 256 -c StayAwake.zip.sha256
-   gh attestation verify StayAwake.zip -R ricky7x/StayAwake
+   gh attestation verify StayAwake.zip -R 17Ricker/StayAwake
    ```
 
    - The first command checks that the download isn't damaged. The hash comes from the same release, so on its own it doesn't prove where the file came from.
@@ -102,12 +104,20 @@ macOS 14 Sonoma or later, on Apple silicon or Intel.
 
 Look for the bolt ⚡ in the menu bar.
 
+### Homebrew
+
+```bash
+brew install --cask 17ricker/tap/stayawake
+```
+
+Homebrew downloads the same release and checks its SHA-256. The first launch still needs **Open Anyway** (step 4).
+
 ## Build it yourself
 
 You need Xcode (the full app: SwiftUI macros don't build with the Command Line Tools alone).
 
 ```bash
-git clone https://github.com/ricky7x/StayAwake.git
+git clone https://github.com/17Ricker/StayAwake.git
 cd StayAwake
 ./test.sh        # tests, no admin password needed
 ./install.sh     # builds and installs to ~/Applications
@@ -146,6 +156,8 @@ Good to know: any app running as your user could also use this rule, but only to
    ```
 
 3. Quit StayAwake and drag it to the Trash.
+
+With Homebrew, do steps 1 and 2, then run `brew uninstall --zap --cask stayawake` instead of step 3.
 
 ## Safety and limits
 

@@ -6,10 +6,10 @@
 Una pequeña app para la barra de menús de macOS que mantiene el Mac encendido, incluso con la tapa cerrada, durante el tiempo que elijas.</p>
 
 <p align="center">
-  <a href="https://github.com/ricky7x/StayAwake/releases/latest"><img src="https://img.shields.io/github/v/release/ricky7x/StayAwake?style=flat-square" alt="Última versión"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/ricky7x/StayAwake?style=flat-square" alt="Licencia MIT"></a>
+  <a href="https://github.com/17Ricker/StayAwake/releases/latest"><img src="https://img.shields.io/github/v/release/17Ricker/StayAwake?style=flat-square" alt="Última versión"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/17Ricker/StayAwake?style=flat-square" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-1c1d22?style=flat-square" alt="macOS 14 o posterior">
-  <a href="https://github.com/ricky7x/StayAwake/actions/workflows/ci.yml"><img src="https://github.com/ricky7x/StayAwake/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/17Ricker/StayAwake/actions/workflows/ci.yml"><img src="https://github.com/17Ricker/StayAwake/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.it.md">Italiano</a> · <b>Español</b></p>
@@ -84,12 +84,14 @@ macOS 14 Sonoma o posterior, en Mac con Apple silicon o Intel.
 
 ## Instalación
 
-1. Descarga `StayAwake.zip` y `StayAwake.zip.sha256` de la [última versión](https://github.com/ricky7x/StayAwake/releases/latest).
+### Descarga
+
+1. Descarga `StayAwake.zip` y `StayAwake.zip.sha256` de la [última versión](https://github.com/17Ricker/StayAwake/releases/latest).
 2. Comprueba la descarga (opcional, recomendado):
 
    ```bash
    shasum -a 256 -c StayAwake.zip.sha256
-   gh attestation verify StayAwake.zip -R ricky7x/StayAwake
+   gh attestation verify StayAwake.zip -R 17Ricker/StayAwake
    ```
 
    - El primer comando comprueba que la descarga no esté dañada. El hash viene de la misma versión, así que por sí solo no demuestra de dónde viene el archivo.
@@ -102,12 +104,20 @@ macOS 14 Sonoma o posterior, en Mac con Apple silicon o Intel.
 
 Busca el rayo ⚡ en la barra de menús.
 
+### Homebrew
+
+```bash
+brew install --cask 17ricker/tap/stayawake
+```
+
+Homebrew descarga la misma versión y comprueba su SHA-256. El primer arranque sigue necesitando **Abrir igualmente** (paso 4).
+
 ## Compilarla tú mismo
 
 Necesitas Xcode (la app completa: las macros de SwiftUI no se compilan solo con las Command Line Tools).
 
 ```bash
-git clone https://github.com/ricky7x/StayAwake.git
+git clone https://github.com/17Ricker/StayAwake.git
 cd StayAwake
 ./test.sh        # pruebas, sin contraseña de administrador
 ./install.sh     # compila e instala en ~/Aplicaciones
@@ -146,6 +156,8 @@ Conviene saberlo: otras apps que se ejecutan con tu usuario también pueden usar
    ```
 
 3. Sal de StayAwake y arrástrala a la Papelera.
+
+Con Homebrew, haz los pasos 1 y 2 y luego ejecuta `brew uninstall --zap --cask stayawake` en lugar del paso 3.
 
 ## Seguridad y límites
 
