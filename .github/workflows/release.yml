@@ -1,6 +1,6 @@
 # Release: quando si pubblica un tag vX.Y.Z, GitHub compila l'app dal codice pubblico, esegue i test
 # e pubblica zip + SHA-256 + attestazione di provenienza. Chi scarica può verificare con:
-#   gh attestation verify StayAwake.zip -R ricky7x/StayAwake
+#   gh attestation verify StayAwake.zip -R 17Ricker/StayAwake
 name: Release
 
 on:
